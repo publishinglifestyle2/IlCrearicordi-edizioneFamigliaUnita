@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Il Crearicordi – Quel filo che ci unisce</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: #fdf8f2;
+      color: #3a2e24;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* ── TikTok warning banner ── */
+    #tiktok-warning {
+      display: none;
+      background: #fff3cd;
+      border: 2px solid #f0c040;
+      border-radius: 16px;
+      padding: 24px 20px;
+      margin-bottom: 28px;
+    }
+
+    #tiktok-warning .warn-icon { font-size: 2rem; margin-bottom: 8px; }
+
+    #tiktok-warning h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #7a5c00;
+    }
+
+    #tiktok-warning ol {
+      list-style: none;
+      text-align: left;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+
+    #tiktok-warning ol li {
+      margin-bottom: 10px;
+      font-size: 0.97rem;
+      line-height: 1.5;
+    }
+
+    #tiktok-warning ol li span.step {
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .hint-dots {
+      display: inline-block;
+      background: #3a2e24;
+      color: #fff;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin: 0 2px;
+    }
+
+    .arrow-hint {
+      font-size: 0.85rem;
+      color: #7a5c00;
+      margin-top: 4px;
+    }
+
+    /* ── Book card ── */
+    .book-icon { font-size: 3.5rem; margin-bottom: 12px; }
+
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      color: #2c2218;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #7a6652;
+      margin-bottom: 32px;
+      font-style: italic;
+    }
+
+    /* ── CTA button ── */
+    .btn-amazon {
+      display: inline-block;
+      background: #ff9900;
+      color: #111;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 16px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.1s;
+      margin-bottom: 16px;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .btn-amazon:active { transform: scale(0.97); }
+    .btn-amazon:hover { background: #e68a00; }
+
+    /* ── Copy link button ── */
+    .btn-copy {
+      display: inline-block;
+      background: transparent;
+      border: 2px solid #c8a97a;
+      color: #7a6652;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background 0.2s;
+      width: 100%;
+      max-width: 360px;
+      margin-bottom: 24px;
+    }
+
+    .btn-copy:hover { background: #f5ede0; }
+
+    .divider {
+      font-size: 0.85rem;
+      color: #b0967a;
+      margin-bottom: 16px;
+    }
+
+    .manual-search {
+      font-size: 0.9rem;
+      color: #7a6652;
+      line-height: 1.6;
+    }
+
+    .manual-search strong { color: #3a2e24; }
+
+    /* ── Toast ── */
+    #toast {
+      display: none;
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #3a2e24;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- TikTok warning (shown only inside TikTok browser) -->
+  <div id="tiktok-warning">
+    <div class="warn-icon">⚠️</div>
+    <h2>Stai usando il browser di TikTok</h2>
+    <ol>
+      <li><span class="step">1</span> Tocca i <span class="hint-dots">•••</span> in alto a destra</li>
+      <li><span class="step">2</span> Seleziona <strong>"Apri nel browser"</strong></li>
+      <li><span class="step">3</span> Poi tocca il bottone arancione ⬇</li>
+    </ol>
+    <p class="arrow-hint">⬆ Tre puntini in alto a destra</p>
+  </div>
+
+  <!-- Book info -->
+  <div class="book-icon">📖</div>
+
+  <h1>Il Crearicordi<br>edizione Famiglia Unita</h1>
+  <p class="subtitle">Quel filo che ci unisce</p>
+
+  <!-- CTA -->
+  <a class="btn-amazon" href="https://www.amazon.it/dp/B0D14XGFW3" id="btn-amazon">
+    🛒 Acquista su Amazon
+  </a>
+
+  <br>
+
+  <button class="btn-copy" onclick="copyLink()">
+    📋 Copia link Amazon
+  </button>
+
+  <p class="divider">oppure</p>
+
+  <p class="manual-search">
+    Apri l'app Amazon e cerca:<br>
+    <strong>"Il Crearicordi Famiglia Unita"</strong>
+  </p>
+
+</div>
+
+<div id="toast">✅ Link copiato!</div>
+
+<script>
+  // TikTok in-app browser detection
+  const ua = navigator.userAgent || '';
+  const isTikTok = /musical_ly|BytedanceWebview|ByteLocale|tiktok/i.test(ua)
+    || (ua.includes('Instagram') && !ua.includes('Mozilla'));
+
+  if (isTikTok) {
+    document.getElementById('tiktok-warning').style.display = 'block';
+  }
+
+  // Copy link to clipboard
+  function copyLink() {
+    const url = 'https://www.amazon.it/dp/B0D14XGFW3';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(showToast).catch(fallbackCopy.bind(null, url));
+    } else {
+      fallbackCopy(url);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const el = document.createElement('textarea');
+    el.value = text;
+    el.style.position = 'fixed';
+    el.style.opacity = '0';
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy');
+    document.body.removeChild(el);
+    showToast();
+  }
+
+  function showToast() {
+    const t = document.getElementById('toast');
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 2500);
+  }
+</script>
+
+</body>
+</html>
